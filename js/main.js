@@ -33,11 +33,29 @@
   });
 
   document.querySelectorAll(".lead-form").forEach(function (form) {
-    form.addEventListener("submit", function (event) {
+    var button = form.querySelector('button[type="submit"]');
+    var status = form.querySelector('[role="status"]');
+
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
-      trackLeadEvent("lead_submit", { form: "lead-form" });
-      form.reset();
-      alert("Danke. Die Anfrage wurde vorbereitet. TODO: Formularziel oder Backend anbinden.");
+      if (button.disabled) return;
+      button.disabled = true;
+      status.textContent = "Ihre Anfrage wird gesendet …";
+      try {
+        var response = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        if (!response.ok || !(await response.json()).ok) throw new Error("Versand fehlgeschlagen");
+        form.reset();
+        status.textContent = "Vielen Dank. Ihre Anfrage wurde gesendet.";
+        trackLeadEvent("lead_submit", { form: "lead-form" });
+      } catch {
+        status.textContent = "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.";
+      } finally {
+        button.disabled = false;
+      }
     });
   });
 })();

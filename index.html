@@ -370,7 +370,7 @@
               <span>Mühlweg 16, 99091 Erfurt</span>
             </div>
           </div>
-          <form class="lead-form" method="POST" action="#">
+          <form class="lead-form" method="POST" action="/api/contact">
             <label for="name">Name</label>
             <input type="text" id="name" name="name" required placeholder="Ihr Name">
             <label for="email">E-Mail</label>
@@ -380,6 +380,7 @@
             <label for="message">Nachricht</label>
             <textarea id="message" name="message" rows="4" placeholder="Beschreiben Sie kurz Ihr Projekt..."></textarea>
             <button type="submit" class="button button-primary">Anfrage senden</button>
+            <p role="status" aria-live="polite"></p>
             <p class="privacy-note">Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Daten gemäß unserer <a href="/datenschutz/">Datenschutzerklärung</a> zu.</p>
           </form>
         </div>

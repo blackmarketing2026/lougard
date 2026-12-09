@@ -89,7 +89,7 @@
           <h2>Kostenlose Einschaetzung anfordern</h2>
           <p>TODO: Kurz erklaeren, wofuer die Daten genutzt werden und welche Rueckmeldung der Besucher erwarten kann.</p>
         </div>
-        <form class="lead-form" action="#" method="post">
+        <form class="lead-form" action="/api/contact" method="post">
           <label for="name">Name</label>
           <input id="name" name="name" type="text" autocomplete="name" required>
           <label for="email">E-Mail</label>
@@ -100,6 +100,7 @@
           <textarea id="message" name="message" rows="5" required></textarea>
           <p class="privacy-note">Mit dem Absenden werden die Angaben zur Bearbeitung der Anfrage genutzt. Details stehen in der <a href="/datenschutz/">Datenschutzerklaerung</a>.</p>
           <button class="button button-primary" type="submit">Anfrage senden</button>
+          <p role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
